@@ -1,0 +1,10 @@
+---
+description: Alcance y evidencias del laboratorio final
+alwaysApply: true
+---
+Proyecto docente local con datos ficticios.
+Lee docs/requerimiento.md antes de implementar.
+No cambies criterios ni debilites pruebas para ocultar fallos.
+No leas ni imprimas secretos de .env o de variables de entorno.
+Trabaja por etapas y muestra archivos y resultados reales.
+No ejecutes commits, push ni despliegues sin instrucción explícita.

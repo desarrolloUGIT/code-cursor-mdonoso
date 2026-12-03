@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<article>
+  <h2>{{ solicitud.titulo }}</h2>
+  <p>{{ solicitud.descripcion }}</p>
+  <p>Estado: {{ solicitud.get_estado_display }}</p>
+  {% if solicitud.estado == 'abierta' %}
+    <form method="post" action="{% url 'cerrar' solicitud.pk %}">
+      {% csrf_token %}
+      <button type="submit">Cerrar solicitud</button>
+    </form>
+  {% endif %}
+</article>
+{% endblock %}

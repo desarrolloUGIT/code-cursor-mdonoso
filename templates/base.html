@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EntregaLab</title>
+  <style>
+    body {font-family:system-ui;max-width:900px;margin:30px auto;padding:0 16px;color:#172033}
+    nav, form, article {margin:16px 0} input,select,button {padding:8px}
+    li {margin:10px 0} .errorlist {color:#a31d1d} a {color:#174ea6}
+    .mensaje {padding:12px;background:#eef4ff}
+  </style>
+</head>
+<body>
+  <header><h1>EntregaLab · Solicitudes</h1></header>
+  {% if user.is_authenticated %}
+    <nav>
+      <a href="{% url 'listado' %}">Listado</a> · {{ user.username }}
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}<button type="submit">Salir</button>
+      </form>
+    </nav>
+  {% endif %}
+  {% for message in messages %}<p class="mensaje">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</body>
+</html>
