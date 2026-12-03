@@ -1,27 +1,56 @@
+{% load static %}
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EntregaLab</title>
-  <style>
-    body {font-family:system-ui;max-width:900px;margin:30px auto;padding:0 16px;color:#172033}
-    nav, form, article {margin:16px 0} input,select,button {padding:8px}
-    li {margin:10px 0} .errorlist {color:#a31d1d} a {color:#174ea6}
-    .mensaje {padding:12px;background:#eef4ff}
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'entregalab/site.css' %}">
 </head>
 <body>
-  <header><h1>EntregaLab · Solicitudes</h1></header>
-  {% if user.is_authenticated %}
-    <nav>
-      <a href="{% url 'listado' %}">Listado</a> · {{ user.username }}
-      <form method="post" action="{% url 'logout' %}">
-        {% csrf_token %}<button type="submit">Salir</button>
-      </form>
-    </nav>
-  {% endif %}
-  {% for message in messages %}<p class="mensaje">{{ message }}</p>{% endfor %}
-  {% block content %}{% endblock %}
+  <div class="page">
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="{% url 'listado' %}">
+          <img class="brand-logo" src="{% static 'entregalab/Logo_mop.jpg' %}" alt="Ministerio de Obras Públicas">
+          <span class="brand-text">
+            <span class="brand-title">EntregaLab</span>
+            <span class="brand-subtitle">Solicitudes de laboratorio</span>
+          </span>
+        </a>
+        {% if user.is_authenticated %}
+          <div class="header-actions">
+            <a class="header-link" href="{% url 'listado' %}">Listado</a>
+            <span class="header-user">{{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button class="btn-salir" type="submit">Salir</button>
+            </form>
+          </div>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="content">
+      {% for message in messages %}<p class="mensaje">{{ message }}</p>{% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-accent"></div>
+      <div class="footer-inner">
+        <div class="footer-copy">
+          <p>
+            {% now "Y" %} · Ministerio de Obras Públicas · EntregaLab<br>
+            Laboratorio local de solicitudes.
+          </p>
+        </div>
+        <span class="footer-dir">Dirección General de Obras Públicas</span>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

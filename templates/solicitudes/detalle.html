@@ -1,13 +1,16 @@
 {% extends 'base.html' %}
 {% block content %}
-<article>
-  <h2>{{ solicitud.titulo }}</h2>
-  <p>{{ solicitud.descripcion }}</p>
-  <p>Estado: {{ solicitud.get_estado_display }}</p>
+<section class="intro">
+  <span class="eyebrow">Solicitud</span>
+  <h1>{{ solicitud.titulo }}</h1>
+</section>
+<article class="resultado-card">
+  <p class="detalle-texto">{{ solicitud.descripcion }}</p>
+  <p class="detalle-meta">Estado: <span class="capa-chip">{{ solicitud.get_estado_display }}</span></p>
   {% if solicitud.estado == 'abierta' %}
-    <form method="post" action="{% url 'cerrar' solicitud.pk %}">
+    <form class="detalle-acciones" method="post" action="{% url 'cerrar' solicitud.pk %}">
       {% csrf_token %}
-      <button type="submit">Cerrar solicitud</button>
+      <button class="btn-buscar" type="submit">Cerrar solicitud</button>
     </form>
   {% endif %}
 </article>

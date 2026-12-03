@@ -1,10 +1,15 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Ingresar</h2>
-<form method="post">
+<section class="intro">
+  <span class="eyebrow">Acceso</span>
+  <h1>Ingresar</h1>
+</section>
+<form class="search-card login-card" method="post">
   {% csrf_token %}
-  {{ form.as_p }}
+  <div class="search-controls">
+    {{ form.as_p }}
+  </div>
   <input type="hidden" name="next" value="{{ next }}">
-  <button type="submit">Ingresar</button>
+  <button class="btn-buscar" type="submit">Ingresar</button>
 </form>
 {% endblock %}

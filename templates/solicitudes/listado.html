@@ -1,28 +1,44 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Mis solicitudes</h2>
-<form method="get" action="{% url 'listado' %}">
-  {{ form.as_p }}
-  <button type="submit">Filtrar</button>
-  <a href="{% url 'listado' %}">Limpiar</a>
+<section class="intro">
+  <span class="eyebrow">Solicitudes</span>
+  <h1>Mis solicitudes</h1>
+</section>
+
+<form class="search-card" method="get" action="{% url 'listado' %}">
+  <h2>Filtrar</h2>
+  <div class="search-controls">
+    {{ form.as_p }}
+    <button class="btn-buscar" type="submit">Filtrar</button>
+    <a class="btn-limpiar" href="{% url 'listado' %}">Limpiar</a>
+  </div>
+  {% if form.errors %}
+    <p class="aviso-error">Corrige los filtros para consultar resultados.</p>
+  {% endif %}
 </form>
-{% if form.errors %}
-  <p>Corrige los filtros para consultar resultados.</p>
-{% else %}
-  <ul>
-  {% for solicitud in page_obj %}
-    <li><a href="{% url 'detalle' solicitud.pk %}">{{ solicitud.titulo }}</a>
-      · {{ solicitud.fecha|date:'Y-m-d' }} · {{ solicitud.get_estado_display }}</li>
-  {% empty %}<li>No hay resultados.</li>{% endfor %}
-  </ul>
-  <nav aria-label="Paginación">
-    {% if page_obj.has_previous %}
-      <a href="?{{ filtros }}{% if filtros %}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Anterior</a>
-    {% endif %}
-    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
-    {% if page_obj.has_next %}
-      <a href="?{{ filtros }}{% if filtros %}&amp;{% endif %}page={{ page_obj.next_page_number }}">Siguiente</a>
-    {% endif %}
-  </nav>
+
+{% if not form.errors %}
+  <section class="resultado-card">
+    <ul class="resultados">
+    {% for solicitud in page_obj %}
+      <li>
+        <a href="{% url 'detalle' solicitud.pk %}">{{ solicitud.titulo }}</a>
+        <span class="resultado-meta">{{ solicitud.fecha|date:'Y-m-d' }}</span>
+        <span class="capa-chip">{{ solicitud.get_estado_display }}</span>
+      </li>
+    {% empty %}
+      <li>No hay resultados.</li>
+    {% endfor %}
+    </ul>
+    <nav class="paginacion" aria-label="Paginación">
+      {% if page_obj.has_previous %}
+        <a href="?{{ filtros }}{% if filtros %}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Anterior</a>
+      {% endif %}
+      <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?{{ filtros }}{% if filtros %}&amp;{% endif %}page={{ page_obj.next_page_number }}">Siguiente</a>
+      {% endif %}
+    </nav>
+  </section>
 {% endif %}
 {% endblock %}
